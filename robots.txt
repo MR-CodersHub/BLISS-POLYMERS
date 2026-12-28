@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://blisspolymers.com/sitemap.xml

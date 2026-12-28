@@ -1,0 +1,66 @@
+/* ==========================================================================
+   THEME: deep green, ivory and brass, with serif headings.
+   The colours themselves are set at the top of css/style.css.
+   Load this file last.
+   ========================================================================== */
+
+/* Classic serif headings */
+h1, h2, h3,
+.bp-display, .bp-h2, .bp-h3, .bp-h4,
+.bp-ed-chamfer-stack, .bp-footer-cta-title,
+.home-kpi-metric, .bp-ed-slice-lead {
+  font-family: var(--bp-font-heading);
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
+}
+
+/* Tiny column labels stay in the plain font */
+h3.bp-ed-fhead, h3.bp-ed-fcontact-head { font-family: var(--bp-font); letter-spacing: 0.08em; }
+
+@media (min-width: 900px) {
+  .bp-footer-cta-title { max-width: 22ch; }
+}
+
+/* Header sits on the ivory page */
+.bp-brand-badge { color: var(--bp-text); }
+
+/* Page openers */
+.home-hero, .about-hero, .products-hero, .pd-hero,
+.factory-hero, .quote-hero, .contact-hero { background-color: var(--bp-ref-grey); }
+
+/* Quieter sections */
+.about-why-section, .contact-faq-section { background-color: var(--bp-ref-grey); }
+.contact-faq-body { background-color: var(--bp-white); }
+
+/* Large feature panels */
+.home-story-card, .home-story-panel, .contact-mono-rail, .factory-tri-col2,
+.about-cta-band, .contact-cta-strip, .bp-ed-glass-stage { background-color: var(--bp-deepest); }
+.quote-faq-card { background-color: #21503D; }
+.bp-ed-split-kicker, .bp-ed-split-desc { color: var(--bp-white); }
+
+/* Slanted panel shape */
+.bp-ed-chamfer-dark .bp-ed-chamfer-svg { color: var(--bp-deep); }
+
+/* Product tiles and small boxes sit on the light ivory */
+.home-cat-card-media, .home-product-media, .products-media, .pd-related-media,
+.home-product-specs, .products-specs, .pd-table-card, .quote-live-card,
+.quote-demo-strip, .quote-form-notice, .quote-summary-box, .contact-map-footer,
+.bp-ed-fbrand, .bp-table th { background-color: var(--bp-ref-grey); }
+
+/* Gold touches */
+.bp-eyebrow::before { background-color: var(--bp-gold); }
+.bp-nav-link::after { background-color: var(--bp-gold); }
+
+/* WhatsApp button */
+.bp-wa-float { background-color: var(--bp-deep); color: var(--bp-white); border: 2px solid var(--bp-white); }
+.bp-wa-float:hover { background-color: var(--bp-pop); }
+
+/* A round button at every size, so it never covers text */
+.bp-wa-float { width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
+.bp-wa-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bp-wa-icon { width: 28px; height: 28px; }
+@media (max-width: 680px) { .bp-wa-float { width: 52px; height: 52px; } }
+
+/* Buttons */
+.bp-btn-primary { border-color: var(--bp-pop); }
+.bp-btn-primary:hover, .bp-menu-toggle:hover { background-color: var(--bp-deep); border-color: var(--bp-deep); }

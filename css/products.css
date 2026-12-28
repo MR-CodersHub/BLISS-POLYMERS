@@ -1,0 +1,360 @@
+/* ==========================================================================
+   PRODUCTS CATALOGUE PAGE STYLES — UNIQUE PREFIX: products-
+   ==========================================================================
+   Follows Bliss Polymers Master Design System + BLISS-POLYMERS-2 layout:
+   stadium capsule cutout hero, 3-step catalogue strip, white control bar
+   over studio cool grey band, consistent PNG cutout product cards, and
+   closing chamfered procurement callout.
+   ========================================================================== */
+
+@keyframes productsCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. EDITORIAL HERO + VERTICAL STADIUM CAPSULE CUTOUT STAGE
+   -------------------------------------------------------------------------- */
+.products-hero {
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.products-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  align-items: center;
+}
+
+.products-hero-rule {
+  display: block;
+  width: 42px;
+  height: 2px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-pop);
+}
+
+.products-hero-lead {
+  max-width: 50ch;
+}
+
+.products-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: var(--bp-space-2);
+}
+
+.products-capsule-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px 20px 8px;
+}
+
+.products-capsule-back {
+  position: absolute;
+  right: 42px;
+  top: 26px;
+  width: min(265px, 76%);
+  height: clamp(340px, 33vw, 435px);
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-sage);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.products-hero-media {
+  position: relative;
+  z-index: 1;
+  width: min(275px, 80%);
+  height: clamp(375px, 36vw, 470px);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-radius: var(--bp-radius-pill);
+  overflow: hidden;
+  background-color: var(--bp-white);
+  border: 1px solid var(--bp-light-grey);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.products-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(16, 36, 27, 0.18));
+  transition: transform var(--bp-duration-slow) var(--bp-ease);
+}
+
+.products-capsule-stage:hover .products-hero-media img {
+  transform: scale(1.035);
+}
+
+.products-hero-badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  border-radius: var(--bp-radius-lg);
+  background-color: var(--bp-deep);
+  color: var(--bp-white);
+  box-shadow: 0 16px 32px rgba(16, 36, 27, 0.16);
+}
+
+.products-hero-badge .bp-micro {
+  color: var(--bp-gold);
+}
+
+.products-hero-badge strong {
+  font-size: var(--bp-text-sm);
+  font-weight: var(--bp-weight-semibold);
+  color: var(--bp-white);
+}
+
+/* --------------------------------------------------------------------------
+   2. TOOLBAR (FILTER PILLS + KEYWORD SEARCH + LIVE COUNT)
+   -------------------------------------------------------------------------- */
+.products-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-4);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  border: 1px solid transparent;
+}
+
+.products-toolbar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bp-space-4);
+}
+
+.products-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.products-search-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--bp-radius-pill);
+  border: 1px solid var(--bp-light-grey);
+  background-color: var(--bp-bg);
+  font-size: var(--bp-text-sm);
+  color: var(--bp-text);
+  transition: border-color var(--bp-duration-fast) var(--bp-ease), background-color var(--bp-duration-fast) var(--bp-ease);
+}
+
+.products-search-input:focus {
+  outline: none;
+  border-color: var(--bp-text);
+  background-color: var(--bp-white);
+}
+
+.products-toolbar-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bp-space-3);
+  padding-top: var(--bp-space-3);
+  border-top: 1px solid var(--bp-border-subtle);
+}
+
+/* --------------------------------------------------------------------------
+   3. PRODUCT GRID & CONSISTENT PNG CUTOUT CARDS
+   -------------------------------------------------------------------------- */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.products-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--bp-space-4);
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  border: 1px solid transparent;
+  animation: productsCardIn 320ms var(--bp-ease) both;
+  transition:
+    transform var(--bp-duration) var(--bp-ease),
+    border-color var(--bp-duration) var(--bp-ease),
+    box-shadow var(--bp-duration) var(--bp-ease);
+}
+
+.products-card[hidden] {
+  display: none;
+}
+
+.products-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--bp-dark-grey);
+  box-shadow: 0 18px 38px rgba(16, 36, 27, 0.09);
+}
+
+.products-media {
+  position: relative;
+  height: 220px;
+  border-radius: var(--bp-radius-lg);
+  background-color: var(--bp-bg);
+  border: 1px solid var(--bp-border-subtle);
+  padding: var(--bp-space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.products-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 18px rgba(16, 36, 27, 0.16));
+  transition: transform var(--bp-duration-slow) var(--bp-ease);
+}
+
+.products-media.is-photo {
+  padding: 0;
+  background-color: var(--bp-ref-grey);
+}
+
+.products-media.is-photo img {
+  object-fit: cover;
+  filter: none;
+}
+
+.products-card:hover .products-media img {
+  transform: scale(1.06);
+}
+
+.products-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.products-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--bp-radius-md);
+  background-color: var(--bp-bg);
+  font-size: var(--bp-text-xs);
+  color: var(--bp-dark-grey);
+}
+
+.products-spec-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.products-spec-row strong {
+  color: var(--bp-text);
+  font-weight: var(--bp-weight-semibold);
+  text-align: right;
+}
+
+.products-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: var(--bp-space-3);
+  border-top: 1px solid var(--bp-border-subtle);
+}
+
+.products-actions .bp-btn {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.products-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--bp-space-4);
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-white);
+  margin-top: var(--bp-space-4);
+}
+
+.products-empty[hidden] {
+  display: none;
+}
+
+.products-chamfer-media {
+  aspect-ratio: 4 / 3;
+}
+
+/* --------------------------------------------------------------------------
+   4. RESPONSIVE ADJUSTMENTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .products-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .products-capsule-stage {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 0 18px 0;
+  }
+
+  .products-capsule-back {
+    display: none;
+  }
+
+  .products-hero-media {
+    width: 100%;
+    height: 290px;
+    border-radius: var(--bp-radius-xl);
+  }
+
+  .products-hero-badge {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .products-search-wrap {
+    max-width: none;
+    width: 100%;
+  }
+}

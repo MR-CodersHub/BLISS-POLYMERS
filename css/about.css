@@ -1,0 +1,726 @@
+/* ==========================================================================
+   ABOUT PAGE STYLES — UNIQUE PREFIX: about-
+   ========================================================================== */
+
+/* Side-Rail Vertical-Type About Hero Card (Sage Rail + Curved White Panel) */
+.about-hero {
+  padding-top: clamp(1.25rem, 2.6vw, 2.1rem);
+  padding-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.about-banner-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-sage);
+  border: 1px solid var(--bp-light-grey);
+}
+
+.about-banner-white-bg {
+  position: absolute;
+  inset: 0 0 0 28%;
+  background-color: var(--bp-white);
+  border-radius: 52px 0 0 52px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-banner-ticks {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-banner-ticks span {
+  display: block;
+  width: 3px;
+  height: 30px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-light-grey);
+}
+
+.about-banner-ticks span.is-active {
+  background-color: var(--bp-pop);
+}
+
+.about-banner-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 165px minmax(260px, 0.84fr) minmax(0, 1.12fr);
+  gap: clamp(1.25rem, 2.6vw, 2.5rem);
+  align-items: center;
+  min-height: clamp(440px, 39vw, 520px);
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(2.5rem, 4.5vw, 4rem) clamp(1.75rem, 3vw, 2.5rem) clamp(1.5rem, 2.6vw, 2.25rem);
+}
+
+/* Left Vertical Sage Rail: Breadcrumb + Giant Vertical Type */
+.about-banner-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+  user-select: none;
+}
+
+.about-banner-crumb {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.75rem;
+  font-weight: var(--bp-weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--bp-dark-grey);
+  white-space: nowrap;
+}
+
+.about-banner-vword {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(4.2rem, 6.8vw, 6rem);
+  font-weight: var(--bp-weight-bold);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--bp-text);
+  white-space: nowrap;
+}
+
+/* Center Focal Crates Photo Straddling Sage / White Curve Seam */
+.about-banner-visual {
+  position: relative;
+  padding: 0 18px 18px 0;
+}
+
+.about-banner-main {
+  width: 100%;
+  height: clamp(300px, 28vw, 390px);
+  border-radius: var(--bp-radius-lg);
+  overflow: hidden;
+  border: 6px solid var(--bp-white);
+  background-color: var(--bp-ref-grey);
+  box-shadow: 0 22px 48px rgba(16, 36, 27, 0.16);
+}
+
+.about-banner-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  display: block;
+}
+
+.about-banner-disc {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: clamp(86px, 8.5vw, 118px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--bp-radius-pill);
+  overflow: hidden;
+  border: 5px solid var(--bp-white);
+  background-color: var(--bp-white);
+  box-shadow: 0 12px 28px rgba(16, 36, 27, 0.16);
+}
+
+.about-banner-disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Right White Editorial Content Panel */
+.about-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 1.8vw, 1.35rem);
+  padding-left: clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.about-banner-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+  font-weight: var(--bp-weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--bp-text);
+}
+
+.about-banner-subtitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.6rem);
+  font-weight: var(--bp-weight-semibold);
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--bp-dark-grey);
+}
+
+.about-banner-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+}
+
+.about-banner-spec-main {
+  font-size: clamp(1.2rem, 1.9vw, 1.65rem);
+  font-weight: var(--bp-weight-semibold);
+  letter-spacing: -0.02em;
+  color: var(--bp-text);
+}
+
+.about-banner-spec-main span {
+  font-size: 0.72em;
+  font-weight: var(--bp-weight-regular);
+  color: var(--bp-dark-grey);
+}
+
+.about-banner-spec-sub {
+  font-size: var(--bp-text-xs);
+  font-weight: var(--bp-weight-medium);
+  color: var(--bp-dark-grey);
+}
+
+.about-banner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-banner-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--bp-text-xs);
+  line-height: 1.5;
+  color: var(--bp-dark-grey);
+}
+
+.about-banner-list li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-deep);
+  flex-shrink: 0;
+}
+
+.about-banner-foot {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.about-banner-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--bp-radius-pill);
+  border: 1px solid var(--bp-dark-grey);
+  background-color: transparent;
+  color: var(--bp-text);
+  font-size: 0.75rem;
+  font-weight: var(--bp-weight-semibold);
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), color var(--bp-duration-fast) var(--bp-ease);
+}
+
+.about-banner-icon:hover {
+  background-color: var(--bp-pop);
+  border-color: var(--bp-text);
+  color: var(--bp-white);
+}
+
+/* Company Narrative Split */
+.about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.about-story-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.75rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--bp-light-grey);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.about-story-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: var(--bp-space-3);
+  padding-block: 20px;
+  border-bottom: 1px solid var(--bp-light-grey);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .about-story-points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Mission & Vision Paired Editorial Statements */
+.about-mv-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--bp-space-6);
+  min-height: 270px;
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-radius: var(--bp-radius-xl);
+}
+
+.about-mv-light {
+  background-color: var(--bp-bg);
+  border: 1px solid var(--bp-light-grey);
+}
+
+.about-mv-sage {
+  background-color: var(--bp-sage);
+}
+
+/* Buyer Desk Interactive Tab Panel */
+.about-buyer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: var(--bp-radius-xl);
+  border: 1px solid var(--bp-light-grey);
+  background-color: var(--bp-bg);
+}
+
+.about-buyer-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-buyer-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: var(--bp-text-sm);
+  color: var(--bp-dark-grey);
+  line-height: 1.55;
+}
+
+.about-buyer-checklist li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-pop);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+/* Polymer Material Reference Cards */
+.about-resin-card {
+  justify-content: space-between;
+  min-height: 225px;
+}
+
+.about-resin-code {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-bg);
+  border: 1px solid var(--bp-light-grey);
+  font-size: var(--bp-text-xs);
+  font-weight: var(--bp-weight-semibold);
+  letter-spacing: 0.06em;
+  color: var(--bp-text);
+}
+
+/* Redesigned Why Choose Bliss Polymers — Ruled Accordion + Note Strip + 4 Framed Stem Cards */
+.about-why-section {
+  background-color: var(--bp-bg);
+}
+
+/* Band A: Ruled Expandable List (#F5F5F2) */
+.about-why-band-list {
+  background-color: var(--bp-bg);
+  padding-block: clamp(2.5rem, 5.8vw, 5.25rem);
+}
+
+.about-why-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(2rem, 3.8vw, 3rem);
+}
+
+.about-why-rules {
+  max-width: 820px;
+  margin-inline: auto;
+  border-top: 1px solid var(--bp-dark-grey);
+}
+
+.about-why-rule-item {
+  border-bottom: 1px solid var(--bp-dark-grey);
+}
+
+.about-why-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 8px;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--bp-text);
+  transition: opacity var(--bp-duration-fast) var(--bp-ease);
+}
+
+.about-why-trigger:hover {
+  opacity: 0.72;
+}
+
+.about-why-tri {
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--bp-dark-grey);
+  justify-self: center;
+  transition: transform var(--bp-duration-fast) var(--bp-ease);
+}
+
+.about-why-trigger[aria-expanded="true"] .about-why-tri {
+  transform: rotate(180deg);
+}
+
+.about-why-q {
+  font-size: clamp(0.98rem, 1.35vw, 1.12rem);
+  font-weight: var(--bp-weight-medium);
+  letter-spacing: -0.01em;
+  color: var(--bp-text);
+}
+
+.about-why-pill {
+  padding: 5px 12px;
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-white);
+  border: 1px solid var(--bp-light-grey);
+  font-size: 0.75rem;
+  font-weight: var(--bp-weight-medium);
+  color: var(--bp-dark-grey);
+  white-space: nowrap;
+}
+
+.about-why-panel {
+  padding: 0 12px 20px 40px;
+}
+
+.about-why-panel p {
+  font-size: var(--bp-text-sm);
+  line-height: 1.7;
+  color: var(--bp-dark-grey);
+  max-width: 62ch;
+}
+
+/* Band B: Quiet Editorial Note Strip (#FFFFFF) */
+.about-why-band-note {
+  background-color: var(--bp-white);
+  padding-block: clamp(2.6rem, 4.8vw, 3.8rem);
+}
+
+.about-why-note-inner {
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-why-note-title {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: var(--bp-weight-medium);
+  letter-spacing: -0.02em;
+  color: var(--bp-text);
+}
+
+.about-why-note-text {
+  font-size: var(--bp-text-sm);
+  line-height: 1.72;
+  color: var(--bp-dark-grey);
+  max-width: 66ch;
+}
+
+/* Band C: 4 Square Framed Photos with Vertical Drop-Stems (#D0D3C3 sage) */
+.about-why-band-grid {
+  background-color: var(--bp-sage);
+  padding-block: clamp(2.5rem, 5.8vw, 5.25rem);
+}
+
+.about-why-grid-wrap {
+  max-width: 1080px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-why-grid-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: var(--bp-weight-medium);
+  letter-spacing: -0.02em;
+  color: var(--bp-text);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.about-why-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  align-items: start;
+}
+
+.about-why-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-why-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--bp-dark-grey);
+  background-color: var(--bp-white);
+  overflow: hidden;
+  transition: transform var(--bp-duration) var(--bp-ease), border-color var(--bp-duration) var(--bp-ease);
+}
+
+.about-why-card:hover .about-why-frame {
+  transform: translateY(-4px);
+  border-color: var(--bp-text);
+}
+
+.about-why-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.about-why-img-top {
+  object-position: center 20%;
+}
+
+.about-why-img-low {
+  object-position: center 72%;
+}
+
+.about-why-stem {
+  width: 1px;
+  height: 36px;
+  margin-top: -16px;
+  margin-bottom: 12px;
+  background-color: var(--bp-pop);
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.about-why-card-title {
+  font-size: clamp(0.88rem, 1.15vw, 1rem);
+  font-weight: var(--bp-weight-medium);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--bp-text);
+}
+
+.about-why-cta-wrap {
+  margin-top: clamp(2.25rem, 4.2vw, 3.25rem);
+}
+
+.about-why-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(11px, 0.4vw + 9px, 14px) clamp(24px, 1.3vw + 18px, 36px);
+  border-radius: var(--bp-radius-pill);
+  background-color: var(--bp-white);
+  color: var(--bp-text);
+  border: 1px solid var(--bp-dark-grey);
+  font-size: clamp(0.75rem, 0.08vw + 0.75rem, 0.76rem);
+  font-weight: var(--bp-weight-semibold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color var(--bp-duration-fast) var(--bp-ease), color var(--bp-duration-fast) var(--bp-ease);
+}
+
+.about-why-cta-pill:hover {
+  background-color: var(--bp-pop);
+  color: var(--bp-white);
+}
+
+/* Business Values Typographic Index */
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--bp-light-grey);
+}
+
+.about-value-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block: clamp(1.5rem, 2.5vw, 2.1rem);
+  border-bottom: 1px solid var(--bp-light-grey);
+}
+
+/* Dark CTA Band */
+.about-cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(2.25rem, 4.5vw, 4rem);
+  border-radius: var(--bp-radius-xl);
+  background-color: var(--bp-deep);
+  color: var(--bp-white);
+}
+
+.about-cta-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bp-space-4);
+  max-width: 580px;
+}
+
+.about-cta-copy .bp-h2 { color: var(--bp-white); }
+.about-cta-copy .bp-body { color: var(--bp-light-grey); }
+
+@media (max-width: 1080px) {
+  .about-banner-grid {
+    grid-template-columns: 118px minmax(220px, 0.78fr) minmax(0, 1.15fr);
+    padding-right: 2.25rem;
+  }
+
+  .about-banner-vword {
+    font-size: 4rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .about-banner-white-bg,
+  .about-banner-ticks {
+    display: none;
+  }
+
+  .about-banner-card {
+    background-color: var(--bp-white);
+  }
+
+  .about-banner-grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0;
+    gap: 0;
+    min-height: auto;
+  }
+
+  .about-banner-rail {
+    background-color: var(--bp-sage);
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    gap: 6px;
+  }
+
+  .about-banner-crumb,
+  .about-banner-vword {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .about-banner-vword {
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  .about-banner-visual {
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  .about-banner-main {
+    height: clamp(220px, 50vw, 310px);
+    border-width: 0;
+    box-shadow: none;
+  }
+
+  .about-banner-disc {
+    right: 22px;
+    bottom: -18px;
+    width: 78px;
+  }
+
+  .about-banner-copy {
+    padding: 1.75rem 1.5rem 1.5rem;
+  }
+
+  .about-banner-foot {
+    align-self: flex-start;
+  }
+
+  .about-story-grid,
+  .about-buyer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-why-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 4vw, 2.5rem) clamp(1rem, 3vw, 1.75rem);
+  }
+}
+
+@media (max-width: 680px) {
+  .about-why-trigger {
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 16px 4px;
+  }
+
+  .about-why-pill {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .about-why-panel {
+    padding: 0 4px 18px 26px;
+  }
+
+  .about-why-stem {
+    height: 28px;
+    margin-top: -12px;
+    margin-bottom: 10px;
+  }
+
+  .about-values-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-mv-card,
+  .about-resin-card {
+    min-height: auto;
+  }
+}
